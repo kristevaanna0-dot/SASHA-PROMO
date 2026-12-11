@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SASHA PROMO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090810;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#11101b;border-bottom:1px solid #292438;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:900;color:#bd8aff}
+.logo span{color:white}
+main{padding:20px;max-width:1100px;margin:auto}
+h1{font-size:30px;margin-bottom:8px}
+.sub{color:#9993aa}
+nav{display:flex;gap:8px;overflow:auto;padding:15px 0}
+nav button,.btn{background:#211a30;color:white;border:1px solid #44325d;padding:12px 16px;border-radius:10px;white-space:nowrap}
+nav button.active,.primary{background:#873ee8;border:0}
+.panel{background:#151321;border:1px solid #292438;border-radius:17px;padding:19px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.number{font-size:28px;font-weight:bold;color:#c28aff;margin:8px 0}
+small{color:#aaa}
+input,textarea,select{width:100%;padding:13px;background:#0c0b14;border:1px solid #393047;border-radius:9px;color:white;margin:8px 0}
+button{cursor:pointer}
+.action{width:100%;padding:13px;border-radius:10px;background:#873ee8;color:white;border:0;margin-top:10px;font-weight:bold}
+.section{display:none}
+.section.active{display:block}
+.platform{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #302a3c}
+.tag{color:#bd8aff}
+footer{text-align:center;color:#777;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">SASHA <span>PROMO</span></div>
+<div class="tag">MUSIC MANAGER</div>
+</header>
+<main>
+<h1>Твоя музыкальная карьера 🚀</h1>
+<p class="sub">Единый центр управления продвижением</p>
+
+<nav>
+<button class="active" onclick="show('home',this)">Главная</button>
+<button onclick="show('songs',this)">Мои песни</button>
+<button onclick="show('promo',this)">Продвижение</button>
+<button onclick="show('content',this)">Контент</button>
+<button onclick="show('stats',this)">Аналитика</button>
+</nav>
+
+<section id="home" class="section active">
+<div class="panel">
+<h2>Добро пожаловать, Sasha!</h2>
+<p class="sub">Твоя персональная музыкальная студия продвижения.</p>
+<button class="action" onclick="show('songs',document.querySelectorAll('nav button')[1])">Добавить новую песню</button>
+</div>
+<div class="grid">
+<div class="panel"><small>Мои песни</small><div class="number" id="songCount">0</div></div>
+<div class="panel"><small>Кампании</small><div class="number" id="campaignCount">0</div></div>
+<div class="panel"><small>Публикации</small><div class="number" id="postCount">0</div></div>
+</div>
+<div class="panel">
+<h3>Площадки продвижения</h3>
+<div class="platform">TikTok <span class="tag">Подключение</span></div>
+<div class="platform">Instagram <span class="tag">Подключение</span></div>
+<div class="platform">YouTube <span class="tag">Подключение</span></div>
+<div class="platform">Spotify <span class="tag">Подключение</span></div>
+<div class="platform">Яндекс Музыка <span class="tag">Подключение</span></div>
+<div class="platform">VK <span class="tag">Подключение</span></div>
+<div class="platform">Telegram <span class="tag">Подключение</span></div>
+</div>
+</section>
+
+<section id="songs" class="section">
+<div class="panel">
+<h2>🎵 Добавить песню</h2>
+<input id="songName" placeholder="Название песни">
+<input id="songLink" placeholder="Ссылка на песню">
+<label>Обложка песни</label>
+<input id="songCover" type="file" accept="image/*">
+<button class="action" onclick="addSong()">Сохранить песню</button>
+</div>
+<div class="panel"><h3>Моя библиотека</h3><div id="songList">Пока песен нет.</div></div>
+</section>
+
+<section id="promo" class="section">
+<div class="panel">
+<h2>🚀 Новая рекламная кампания</h2>
+<input id="campaignName" placeholder="Название кампании">
+<select id="campaignPlatform">
+<option>TikTok</option><option>Instagram</option>
+<option>YouTube</option><option>VK</option>
+<option>Telegram</option>
+</select>
+<textarea id="campaignGoal" placeholder="Цель продвижения"></textarea>
+<button class="action" onclick="addCampaign()">Создать кампанию</button>
+</div>
+<div class="panel"><h3>Мои кампании</h3><div id="campaignList">Кампаний пока нет.</div></div>
+</section>
+
+<section id="content" class="section">
+<div class="panel">
+<h2>✍️ Генератор контента</h2>
+<input id="contentSong" placeholder="Название песни">
+<select id="contentPlatform">
+<option>TikTok</option><option>Instagram Reels</option>
+<option>YouTube Shorts</option><option>VK Клипы</option>
+</select>
+<button class="action" onclick="generateContent()">Создать идею публикации</button>
+<div id="contentResult" style="margin-top:15px"></div>
+</div>
+</section>
+
+<section id="stats" class="section">
+<div class="panel">
+<h2>📊 Аналитика</h2>
+<p class="sub">Здесь будут собираться результаты подключённых площадок.</p>
+<div id="statsResult">Подключённой статистики пока нет.</div>
+</div>
+</section>
+</main>
+<footer>SASHA PROMO · YOUR MUSIC. YOUR CAREER.</footer>
+
+<script>
+let songs=JSON.parse(localStorage.getItem('sp_songs')||'[]');
+let campaigns=JSON.parse(localStorage.getItem('sp_campaigns')||'[]');
+let posts=JSON.parse(localStorage.getItem('sp_posts')||'[]');
+
+function show(id,btn){
+document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+btn.classList.add('active');
+}
+
+function update(){
+document.getElementById('songCount').textContent=songs.length;
+document.getElementById('campaignCount').textContent=campaigns.length;
+document.getElementById('postCount').textContent=posts.length;
+document.getElementById('songList').innerHTML=songs.length?songs.map(s=>'<div class="platform"><span>'+escapeHTML(s.name)+'</span><a href="'+escapeHTML(s.link)+'" target="_blank" style="color:#bd8aff">Открыть</a></div>').join(''):'Пока песен нет.';
+document.getElementById('campaignList').innerHTML=campaigns.length?campaigns.map(c=>'<div class="platform">'+escapeHTML(c.name)+' — '+escapeHTML(c.platform)+'</div>').join(''):'Кампаний пока нет.';
+document.getElementById('statsResult').textContent='Песен: '+songs.length+'. Кампаний: '+campaigns.length+'. Реальная статистика появится после подключения площадок.';
+}
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function addSong(){
+let name=document.getElementById('songName').value.trim();
+let link=document.getElementById('songLink').value.trim();
+if(!name){alert('Введи название песни');return}
+songs.push({name,link});
+localStorage.setItem('sp_songs',JSON.stringify(songs));
+document.getElementById('songName').value='';
+document.getElementById('songLink').value='';
+update();alert('Песня сохранена!');
+}
+function addCampaign(){
+let name=document.getElementById('campaignName').value.trim();
+if(!name){alert('Введи название кампании');return}
+campaigns.push({name,platform:document.getElementById('campaignPlatform').value,goal:document.getElementById('campaignGoal').value});
+localStorage.setItem('sp_campaigns',JSON.stringify(campaigns));
+update();alert('Кампания создана!');
+}
+function generateContent(){
+let song=document.getElementById('contentSong').value.trim();
+let platform=document.getElementById('contentPlatform').value;
+if(!song){alert('Напиши название песни');return}
+let ideas=[
+'Сними короткое видео с самым эмоциональным моментом песни.',
+'Покажи историю, которая вдохновила тебя написать эту песню.',
+'Используй припев как музыкальный фрагмент для короткого ролика.',
+'Запиши живое исполнение песни крупным планом.'
+];
+let result='Идея для '+platform+': '+ideas[Math.floor(Math.random()*ideas.length)]+' Песня: '+song;
+document.getElementById('contentResult').textContent=result;
+posts.push(result);
+localStorage.setItem('sp_posts',JSON.stringify(posts));
+update();
+}
+update();
+</script>
+</body>
+</html>
